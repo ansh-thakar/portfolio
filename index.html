@@ -689,7 +689,6 @@
         <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">Simulations &amp; Certifications</h2>
       </div>
 
-      <!-- REPLACE THE SAMPLE GOOGLE DRIVE URL BELOW WITH YOUR ACTUAL CERTIFICATES FOLDER LINK -->
       <a
         href="https://drive.google.com/drive/folders/1pDX6iwf-iTXiX4gfzy68L4vfpA4YHo8L?usp=sharing"
         target="_blank"
@@ -818,8 +817,8 @@
     <a href="https://ansh-thakar.github.io/portfolio/" class="text-amber-400 hover:underline">ansh-thakar.github.io/portfolio</a>
   </footer>
 
-  <!-- MODAL 1: INTRODUCTION VIDEO PLAYER (introduction.mp4) -->
-  <div id="video-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#050811]/90 backdrop-blur-xl p-4">
+  <!-- MODAL 1: YOUTUBE INTRODUCTION VIDEO PLAYER (https://youtu.be/ro7z99hpdIY) -->
+  <div id="video-modal" onclick="if(event.target === this) closeVideoModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#050811]/90 backdrop-blur-xl p-4">
     <div class="relative w-full max-w-3xl rounded-3xl bg-[#0a1224] border border-amber-400/35 p-5 sm:p-6 shadow-2xl">
       <div class="flex items-center justify-between mb-4">
         <h3 class="font-display font-bold text-white text-lg">Ansh Vijay Thakar &mdash; Video Introduction</h3>
@@ -828,24 +827,29 @@
         </button>
       </div>
 
-      <div class="rounded-2xl overflow-hidden bg-black border border-slate-800">
-        <video id="intro-video-player" controls playsinline class="w-full max-h-[68vh]">
-          <source src="introduction.mp4" type="video/mp4" />
-          Your browser does not support HTML5 video.
-        </video>
+      <div class="rounded-2xl overflow-hidden bg-black border border-slate-800 aspect-video w-full">
+        <iframe
+          id="intro-youtube-iframe"
+          class="w-full h-full border-0"
+          src=""
+          title="Ansh Vijay Thakar — Video Introduction"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        ></iframe>
       </div>
 
       <div class="mt-4 flex items-center justify-between font-mono text-xs text-slate-400">
-        <span>introduction.mp4</span>
-        <a href="introduction.mp4" target="_blank" class="text-amber-400 hover:underline inline-flex items-center gap-1.5">
-          Open in New Tab <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+        <span><i class="fa-brands fa-youtube text-amber-400 mr-1.5"></i>Portfolio Introduction</span>
+        <a href="https://youtu.be/ro7z99hpdIY" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:underline inline-flex items-center gap-1.5">
+          Watch on YouTube <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
         </a>
       </div>
     </div>
   </div>
 
   <!-- MODAL 2: RETAIL SALES DASHBOARD PDF QUICK PREVIEW -->
-  <div id="pdf-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#050811]/90 backdrop-blur-xl p-4">
+  <div id="pdf-modal" onclick="if(event.target === this) closePdfModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#050811]/90 backdrop-blur-xl p-4">
     <div class="relative w-full max-w-5xl rounded-3xl bg-[#0a1224] border border-blue-400/35 p-5 sm:p-6 shadow-2xl">
       <div class="flex items-center justify-between mb-4">
         <h3 class="font-display font-bold text-white text-lg">Retail Sales Performance &amp; Profitability Dashboard (PDF)</h3>
@@ -1030,19 +1034,21 @@
       });
     });
 
-    // ==================== 5. VIDEO & PDF MODALS ====================
+    // ==================== 5. YOUTUBE VIDEO & PDF MODALS ====================
+    const YOUTUBE_EMBED_URL = 'https://www.youtube.com/embed/ro7z99hpdIY?autoplay=1&rel=0&modestbranding=1';
+
     function openVideoModal() {
       const modal = document.getElementById('video-modal');
-      const player = document.getElementById('intro-video-player');
+      const iframe = document.getElementById('intro-youtube-iframe');
+      iframe.src = YOUTUBE_EMBED_URL;
       modal.classList.remove('hidden');
       modal.classList.add('flex');
-      player.play().catch(() => {});
     }
 
     function closeVideoModal() {
       const modal = document.getElementById('video-modal');
-      const player = document.getElementById('intro-video-player');
-      player.pause();
+      const iframe = document.getElementById('intro-youtube-iframe');
+      iframe.src = '';
       modal.classList.add('hidden');
       modal.classList.remove('flex');
     }
