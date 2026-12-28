@@ -1,0 +1,196 @@
+
+    :root {
+      --bg-dark: #05070d;
+      --card-bg: rgba(11, 19, 36, 0.68);
+      --card-hover: rgba(15, 26, 48, 0.84);
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-gold: rgba(16, 185, 129, 0.36);
+      --border-blue: rgba(96, 165, 250, 0.34);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 18% 18%, rgba(30, 64, 175, 0.14), transparent 38%),
+        radial-gradient(circle at 82% 22%, rgba(0, 240, 255, 0.10), transparent 36%),
+        radial-gradient(circle at 50% 88%, rgba(14, 116, 144, 0.10), transparent 40%);
+      color: #cbd5e1;
+      overflow-x: hidden;
+    }
+
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .text-gradient-navy-gold {
+      background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 42%, #93c5fd 72%, #10b981 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Clean 3D Glass Card with Subtle Specular Glare */
+    .glass-3d {
+      position: relative;
+      background: var(--card-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      transform-style: preserve-3d;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    }
+
+    .glass-3d::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        420px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(16, 185, 129, 0.10),
+        rgba(59, 130, 246, 0.07) 45%,
+        transparent 75%
+      );
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .glass-3d:hover {
+      border-color: var(--border-gold);
+      background: var(--card-hover);
+      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.72), 0 0 24px rgba(16, 185, 129, 0.10);
+    }
+
+    .glass-3d:hover::before {
+      opacity: 1;
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.73rem;
+      font-family: 'JetBrains Mono', monospace;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      background: rgba(15, 23, 42, 0.75);
+      color: #e2e8f0;
+      transition: all 0.25s ease;
+    }
+
+    .pill-tag:hover {
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #fde68a;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #00f0ff 0%, #2dd4bf 55%, #10b981 100%);
+      color: #05070d;
+      font-weight: 700;
+      box-shadow: 0 10px 26px rgba(0, 240, 255, 0.28);
+      transition: all 0.28s ease;
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.07);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(16, 185, 129, 0.36);
+    }
+
+    .btn-navy {
+      background: rgba(30, 58, 138, 0.32);
+      border: 1px solid rgba(96, 165, 250, 0.32);
+      color: #dbeafe;
+      transition: all 0.28s ease;
+    }
+
+    .btn-navy:hover {
+      background: rgba(37, 99, 235, 0.42);
+      border-color: rgba(147, 197, 253, 0.6);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #05070d;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e3a8a;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00f0ff;
+    }
+
+    /* Observatory layer */
+    .glass-3d{backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);--card-bg:rgba(8,14,26,.66)}
+    h1,h2,section p{text-shadow:0 2px 14px #05070d}
+    .pill-tag.linked{cursor:pointer;border-color:rgba(0,240,255,.45)}
+    .pill-tag.linked:focus-visible,#mode-btn:focus-visible{outline:2px solid #00f0ff;outline-offset:2px}
+    #hud{position:fixed;right:1rem;bottom:1rem;z-index:20;max-width:18rem;padding:.7rem 1rem;border:1px solid rgba(0,240,255,.3);border-radius:.75rem;background:rgba(5,7,13,.8);font:12px/1.5 'JetBrains Mono',monospace;pointer-events:none}
+    #hud:empty{display:none}
+    @media (max-width:1023px){#hud{display:none}}
+    @media (min-width:1024px){
+      body:not(.low) #projects>.grid{grid-template-columns:minmax(0,56%);gap:30vh;padding-bottom:12vh}
+      body:not(.low) #skills{padding-bottom:36vh}
+    }
+    body.low #bg-canvas,body.low #hud{display:none}
+    body.low .reveal{opacity:1;transform:none;transition:none}
+    body.low .glass-3d{backdrop-filter:none;-webkit-backdrop-filter:none;transform:none!important}
+    html:has(body.low){scroll-behavior:auto}
+  
+    #boot{position:fixed;inset:0;z-index:100;display:grid;place-content:center;text-align:center;background:#05070d;font:13px 'JetBrains Mono',monospace;transition:opacity .5s,visibility .5s}
+    #boot b{font:700 4rem 'Space Grotesk',sans-serif;color:#00f0ff}
+    #boot.done{opacity:0;visibility:hidden}
+    #progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;background:linear-gradient(90deg,#00f0ff,#10b981);transform-origin:left;scale:0 1}
+    #cursor,#tip{position:fixed;top:0;left:0;pointer-events:none;z-index:70}
+    #cursor{width:28px;height:28px;margin:-14px;border:1px solid #00f0ff;border-radius:50%;box-shadow:0 0 14px #00f0ff88;transition:scale .2s}
+    #cursor.big{scale:1.8}
+    body.pick{cursor:pointer}
+    #tip{width:230px;padding:.8rem 1rem;border:1px solid #00f0ff66;border-radius:.75rem;background:#05070dee;font-size:12px;opacity:0;transition:opacity .2s}
+    #tip.on{opacity:1}#tip b,#tip small{display:block}#tip b{font-size:15px;color:#00f0ff}#tip small{color:#10b981;margin-top:4px}
+    header nav a.now{color:#00f0ff;text-shadow:0 0 10px #00f0ff}
+    @property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+    @keyframes spin{to{--a:360deg}}
+    .glass-3d::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--a),transparent 55%,#00f0ff,#10b981,transparent 95%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s;pointer-events:none}
+    .glass-3d:hover::after,.glass-3d.holo::after{opacity:1;animation:spin 3s linear infinite}
+    .glass-3d.holo{box-shadow:0 0 60px #00f0ff33}
+    .pill-tag:hover{transform:translateY(-3px);box-shadow:0 6px 18px #00f0ff44}
+    body.low #cursor,body.low #tip,body.low .glass-3d::after{display:none}
+    @media (pointer:coarse){#cursor{display:none}}
+    @media (prefers-reduced-motion:reduce){#cursor,.glass-3d::after{display:none}}
+
+    .portrait-person{position:absolute;left:0;top:0;width:100%;height:420px;object-fit:cover;object-position:top;pointer-events:none;scale:1.05;transition:translate .2s}
+    .layered>img:first-child{scale:1.08;transition:translate .2s}
+    #quick-open{position:fixed;left:1rem;bottom:1rem;z-index:40;padding:.6rem 1rem;border:1px solid #00f0ff66;border-radius:99px;background:#05070dee;color:#dffcff;font:12px 'JetBrains Mono',monospace}
+    #quick{width:min(34rem,92vw);max-height:70vh;margin:12vh auto auto;padding:.75rem;border:1px solid #00f0ff66;border-radius:1rem;background:#08101cf5;color:#e2e8f0;box-shadow:0 0 60px #00f0ff33}
+    #quick::backdrop{background:#05070db0;backdrop-filter:blur(6px)}
+    #quick input{width:100%;padding:.8rem;border-radius:.6rem;background:#05070d;border:1px solid #1e3a4a;color:#fff}
+    #quick li button{width:100%;text-align:left;padding:.6rem .8rem;border-radius:.5rem;font-size:14px}
+    #quick li button:hover,#quick li button:focus-visible{background:#00f0ff22}
+    @media (pointer:fine){body:has(#quick[open]) #cursor{display:none}}

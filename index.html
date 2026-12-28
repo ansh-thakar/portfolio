@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ansh Vijay Thakar | AI, Machine Learning &amp; Data Analytics Portfolio</title>
+  <meta name="description" content="Portfolio of Ansh Vijay Thakar — Computer Engineering student at K. J. Somaiya Polytechnic building end-to-end Machine Learning pipelines, SQL analytics, FastAPI services, and Docker deployments." />
+  <link rel="canonical" href="https://ansh-thakar.github.io/portfolio/" />
+  <meta property="og:title" content="Ansh Vijay Thakar | AI, ML &amp; Data Analytics Portfolio" />
+  <meta property="og:description" content="End-to-end Machine Learning, SQL Analytics, FastAPI &amp; Docker deployments by Ansh Vijay Thakar." />
+  <meta property="og:url" content="https://ansh-thakar.github.io/portfolio/" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/tailwind.css">
+</head>
+<body class="font-sans antialiased selection:bg-amber-500/30 selection:text-white">
+
+  <!-- Subtle 3D WebGL Background Canvas -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Navigation Bar -->
+  <header class="fixed top-0 inset-x-0 z-50 border-b border-slate-800/80 bg-[#05070d]/85 backdrop-blur-xl">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+      <a href="#hero" class="flex items-center gap-3 group">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-amber-500 flex items-center justify-center text-slate-950 font-display font-extrabold text-sm shadow-md group-hover:scale-105 transition-transform">
+          AT
+        </span>
+        <span class="font-display text-lg font-bold tracking-wider text-white">
+          ANSH<span class="text-amber-400">.ML</span>
+        </span>
+      </a>
+
+      <!-- Desktop Menu -->
+      <nav class="hidden lg:flex items-center gap-5 font-mono text-xs tracking-wider uppercase text-slate-300">
+        <a href="#about" class="hover:text-amber-400 transition-colors">01. About</a>
+        <a href="#skills" class="hover:text-amber-400 transition-colors">02. Stack</a>
+        <a href="#projects" class="hover:text-amber-400 transition-colors">03. Projects</a>
+        <a href="#credentials" class="hover:text-amber-400 transition-colors">04. Credentials</a>
+        <a href="#contact" class="hover:text-amber-400 transition-colors">05. Contact</a>
+      </nav>
+
+      <!-- Desktop Action Buttons -->
+      <div class="hidden sm:flex items-center gap-3">
+        <button onclick="openVideoModal()" class="inline-flex items-center gap-2 px-4 py-2 rounded-full btn-navy font-mono text-xs cursor-pointer">
+          <i class="fa-solid fa-circle-play text-amber-400"></i> Intro Video
+        </button>
+        <a href="Ansh_Thakar_ATS_Resume.docx" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 rounded-full btn-gold font-mono text-xs">
+          <i class="fa-solid fa-file-arrow-down"></i> Resume
+        </a>
+      </div>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="mode-btn" type="button" aria-pressed="false" class="ml-auto mr-2 lg:mx-0 px-3 py-2 rounded-full btn-navy font-mono text-xs whitespace-nowrap">2D mode</button>
+
+      <button id="mobile-menu-btn" aria-label="Toggle Navigation" class="lg:hidden w-10 h-10 rounded-xl border border-slate-700 bg-slate-900/80 text-slate-200 flex items-center justify-center">
+        <i class="fa-solid fa-bars text-base" id="mobile-menu-icon"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-800 bg-[#05070d]/95 backdrop-blur-2xl px-6 py-5 space-y-4">
+      <div class="grid grid-cols-2 gap-3 font-mono text-xs uppercase tracking-wider">
+        <a href="#about" class="mobile-link py-2 text-slate-300 hover:text-amber-400">01. About</a>
+        <a href="#skills" class="mobile-link py-2 text-slate-300 hover:text-amber-400">02. Stack</a>
+        <a href="#projects" class="mobile-link py-2 text-slate-300 hover:text-amber-400">03. Projects</a>
+        <a href="#credentials" class="mobile-link py-2 text-slate-300 hover:text-amber-400">04. Credentials</a>
+        <a href="#contact" class="mobile-link py-2 text-slate-300 hover:text-amber-400">05. Contact</a>
+      </div>
+      <div class="pt-3 border-t border-slate-800 flex gap-3">
+        <button onclick="openVideoModal()" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl btn-navy font-mono text-xs">
+          <i class="fa-solid fa-circle-play text-amber-400"></i> Intro Video
+        </button>
+        <a href="Ansh_Thakar_ATS_Resume.docx" target="_blank" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl btn-gold font-mono text-xs">
+          <i class="fa-solid fa-file-arrow-down"></i> Resume
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="hero" class="relative min-h-screen flex items-center pt-28 pb-20 z-10">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+      <!-- Left Column -->
+      <div class="lg:col-span-7 text-center lg:text-left">
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-amber-400/30 bg-amber-500/10 mb-6">
+          <span class="h-2 w-2 rounded-full bg-amber-400"></span>
+          <span class="font-mono text-[11px] sm:text-xs tracking-[0.16em] text-amber-300 uppercase">
+            Open to Part-Time / Remote ML &amp; Data Internships
+          </span>
+        </div>
+
+        <h1 class="font-display text-4xl sm:text-6xl font-bold tracking-tight text-white leading-[1.08] mb-5">
+          Hi, I'm <span class="text-gradient-navy-gold">Ansh Vijay Thakar</span>
+        </h1>
+
+        <p class="font-display text-lg sm:text-xl text-slate-200 font-medium mb-3">
+          Diploma in Computer Engineering Student &bull; K. J. Somaiya Polytechnic
+        </p>
+
+        <p class="font-mono text-xs sm:text-sm tracking-[0.14em] uppercase text-sky-300 mb-8">
+          Machine Learning &bull; SQL Analytics &bull; FastAPI &bull; Docker &bull; Generative AI
+        </p>
+
+        <!-- Clean Verified Highlights -->
+        <div class="flex flex-wrap justify-center lg:justify-start gap-2.5 mb-9">
+          <span class="pill-tag"><i class="fa-solid fa-graduation-cap text-amber-400"></i> SSC 90.0%</span>
+          <span class="pill-tag"><i class="fa-solid fa-chart-line text-sky-400"></i> Sem 1: 88.13% &bull; Sem 2: 88.67%</span>
+          <span class="pill-tag"><i class="fa-solid fa-database text-amber-400"></i> LeetCode SQL 50</span>
+          <span class="pill-tag"><i class="fa-brands fa-docker text-sky-400"></i> 3 Live Cloud Apps</span>
+        </div>
+
+        <!-- Primary Action Buttons -->
+        <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-3.5 font-mono text-xs sm:text-sm">
+          <a href="#projects" class="w-full sm:w-auto px-6 py-3.5 rounded-xl btn-gold inline-flex items-center justify-center gap-2 group">
+            View Projects
+            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+          </a>
+          <button onclick="openVideoModal()" class="w-full sm:w-auto px-6 py-3.5 rounded-xl btn-navy font-medium inline-flex items-center justify-center gap-2 cursor-pointer">
+            <i class="fa-solid fa-play text-amber-400"></i> Watch Intro Video
+          </button>
+          <a href="Ansh_Thakar_ATS_Resume_v3" target="_blank" class="w-full sm:w-auto px-6 py-3.5 rounded-xl glass-3d text-slate-200 hover:text-white font-medium inline-flex items-center justify-center gap-2">
+            <i class="fa-solid fa-file-lines text-sky-400"></i> Resume
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Column: Clean 3D Tilt Portrait Frame (Harmonized Navy & Gold Accent) -->
+      <div class="lg:col-span-5 flex justify-center">
+        <div class="tilt-card glass-3d rounded-[2rem] p-3.5 w-full max-w-[400px] border-amber-400/25">
+          <div class="relative rounded-[1.5rem] overflow-hidden border border-slate-700/70 bg-[#081020] group">
+            <img
+              src="Anshh.png"
+              alt="Ansh Vijay Thakar"
+              onerror="this.style.display='none'; document.getElementById('portrait-fallback').classList.remove('hidden');"
+              class="w-full h-[420px] object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+            />
+
+            <!-- Clean Fallback Avatar -->
+            <div id="portrait-fallback" class="hidden w-full h-[420px] flex flex-col items-center justify-center bg-gradient-to-br from-[#0a1428] to-[#05070d] p-8 text-center">
+              <div class="w-24 h-24 rounded-2xl bg-gradient-to-br from-blue-600 to-amber-500 p-[2px] mb-4">
+                <div class="w-full h-full rounded-[14px] bg-[#05070d] flex items-center justify-center font-display text-3xl font-bold text-white">
+                  AT
+                </div>
+              </div>
+              <p class="font-display text-lg font-bold text-white">Ansh Vijay Thakar</p>
+              <p class="font-mono text-xs text-amber-400 mt-1">AI / ML &bull; SQL &bull; FastAPI &bull; Docker</p>
+            </div>
+
+            <!-- Subtle Bottom Play Bar on Hover -->
+            <button onclick="openVideoModal()" class="absolute inset-x-3 bottom-3 py-2.5 px-4 rounded-xl bg-[#05070d]/85 border border-amber-400/40 backdrop-blur-md text-white font-mono text-xs flex items-center justify-center gap-2 opacity-90 group-hover:opacity-100 hover:bg-amber-500 hover:text-slate-950 transition-all cursor-pointer">
+              <i class="fa-solid fa-play text-amber-400 group-hover:text-inherit"></i>
+              <span>Play Introduction Video</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 01. ABOUT & EDUCATION -->
+  <section id="about" class="py-20 max-w-6xl mx-auto px-5 sm:px-8 relative z-10 reveal">
+    <div class="mb-12">
+      <p class="font-mono text-xs uppercase tracking-[0.2em] text-amber-400 mb-2">// 01. Profile &amp; Academics</p>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">About Me &amp; Education</h2>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Summary Card -->
+      <div class="lg:col-span-7 tilt-card glass-3d rounded-3xl p-7 sm:p-8 flex flex-col justify-between">
+        <div>
+          <h3 class="font-display text-xl font-bold text-white mb-4">
+            Building End-to-End ML &amp; Data Systems
+          </h3>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-4">
+            I am a Computer Engineering student at <span class="text-white font-medium">K. J. Somaiya Polytechnic, Mumbai</span>, focused on turning relational data and machine learning models into reliable, containerized web applications.
+          </p>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            My workflow spans writing analytical SQL queries in MySQL, building leakage-free Scikit-Learn and XGBoost pipelines with calibrated thresholds, and deploying schema-validated FastAPI endpoints inside Docker containers.
+          </p>
+        </div>
+
+        <div class="mt-6 pt-5 border-t border-slate-800 flex flex-wrap gap-4 font-mono text-xs text-slate-300">
+          <span><i class="fa-solid fa-location-dot text-amber-400 mr-1.5"></i>Mumbai, India</span>
+          <span><i class="fa-solid fa-language text-sky-400 mr-1.5"></i>English, Hindi, Marathi</span>
+          <span><i class="fa-solid fa-clock text-amber-400 mr-1.5"></i>Part-Time / Remote Ready</span>
+        </div>
+      </div>
+
+      <!-- Education Cards -->
+      <div class="lg:col-span-5 flex flex-col gap-6">
+        <div class="tilt-card glass-3d rounded-3xl p-6">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-amber-400">Diploma</span>
+            <span class="font-mono text-xs text-sky-300 font-semibold">Sem 1: 88.13% &bull; Sem 2: 88.67%</span>
+          </div>
+          <h3 class="font-display text-lg font-bold text-white">Diploma in Computer Engineering</h3>
+          <p class="text-slate-400 text-sm mt-1">K. J. Somaiya Polytechnic, Mumbai</p>
+        </div>
+
+        <div class="tilt-card glass-3d rounded-3xl p-6">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-sky-400">Secondary School</span>
+            <span class="font-mono text-xs text-amber-400 font-semibold">Score: 90.0%</span>
+          </div>
+          <h3 class="font-display text-lg font-bold text-white">Secondary School Certificate (SSC)</h3>
+          <p class="text-slate-400 text-sm mt-1">Guru Nanak English High School, Mumbai</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. TECHNICAL STACK -->
+  <section id="skills" class="py-20 max-w-6xl mx-auto px-5 sm:px-8 relative z-10 reveal">
+    <div class="mb-12">
+      <p class="font-mono text-xs uppercase tracking-[0.2em] text-amber-400 mb-2">// 02. Technical Stack</p>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">Core Skills &amp; Tools</h2>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="tilt-card glass-3d rounded-3xl p-6">
+        <div class="w-10 h-10 rounded-xl bg-blue-500/15 border border-blue-400/30 flex items-center justify-center text-sky-400 mb-4">
+          <i class="fa-solid fa-code"></i>
+        </div>
+        <h3 class="font-display text-base font-bold text-white mb-3.5">Languages &amp; Databases</h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="pill-tag">Python</span>
+          <span class="pill-tag">SQL</span>
+          <span class="pill-tag">MySQL</span>
+          <span class="pill-tag">C</span>
+          <span class="pill-tag">C++</span>
+          <span class="pill-tag">Bash</span>
+        </div>
+      </div>
+
+      <div class="tilt-card glass-3d rounded-3xl p-6">
+        <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-400 mb-4">
+          <i class="fa-solid fa-brain"></i>
+        </div>
+        <h3 class="font-display text-base font-bold text-white mb-3.5">Machine Learning &amp; Stats</h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="pill-tag">Scikit-Learn</span>
+          <span class="pill-tag">XGBoost</span>
+          <span class="pill-tag">Pandas</span>
+          <span class="pill-tag">NumPy</span>
+          <span class="pill-tag">Feature Engineering</span>
+          <span class="pill-tag">Threshold Tuning</span>
+        </div>
+      </div>
+
+      <div class="tilt-card glass-3d rounded-3xl p-6">
+        <div class="w-10 h-10 rounded-xl bg-blue-500/15 border border-blue-400/30 flex items-center justify-center text-sky-400 mb-4">
+          <i class="fa-solid fa-server"></i>
+        </div>
+        <h3 class="font-display text-base font-bold text-white mb-3.5">Backend &amp; MLOps</h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="pill-tag">FastAPI</span>
+          <span class="pill-tag">Pydantic</span>
+          <span class="pill-tag">REST APIs</span>
+          <span class="pill-tag">Docker</span>
+          <span class="pill-tag">Streamlit</span>
+          <span class="pill-tag">Render</span>
+          <span class="pill-tag">Git / GitHub</span>
+        </div>
+      </div>
+
+      <div class="tilt-card glass-3d rounded-3xl p-6">
+        <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-400 mb-4">
+          <i class="fa-solid fa-chart-pie"></i>
+        </div>
+        <h3 class="font-display text-base font-bold text-white mb-3.5">GenAI &amp; BI Analytics</h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="pill-tag">Google Gemini API</span>
+          <span class="pill-tag">Prompt Engineering</span>
+          <span class="pill-tag">Power BI</span>
+          <span class="pill-tag">DAX</span>
+          <span class="pill-tag">Matplotlib</span>
+          <span class="pill-tag">Excel</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. PRODUCTION PROJECTS -->
+  <section id="projects" class="py-20 max-w-6xl mx-auto px-5 sm:px-8 relative z-10 reveal">
+    <div class="mb-12">
+      <p class="font-mono text-xs uppercase tracking-[0.2em] text-amber-400 mb-2">// 03. Production Work</p>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">Deployed Projects &amp; Analytics</h2>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-7">
+
+      <!-- PROJECT 1: Bank Customer Churn -->
+      <article class="tilt-card glass-3d rounded-3xl p-7 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-3 mb-4">
+            <span class="px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 font-mono text-xs">
+              SQL + ML + FastAPI + Docker
+            </span>
+            <a href="https://github.com/ansh-thakar/churn" target="_blank" aria-label="Bank Churn GitHub" class="text-slate-400 hover:text-white transition">
+              <i class="fa-brands fa-github text-lg"></i>
+            </a>
+          </div>
+
+          <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-3">
+            Bank Customer Churn Prediction &amp; SQL Analytics
+          </h3>
+
+          <p class="text-slate-300 text-sm leading-relaxed mb-5">
+            Authored 9 MySQL queries (<code class="text-sky-300 font-mono text-xs">CASE WHEN</code>, aggregations, <code class="text-sky-300 font-mono text-xs">RANK()</code>) across 10,000 customer records—uncovering 32% attrition in Germany and elevated risk among ages 46–60. Built a leakage-free Scikit-Learn and XGBoost pipeline served via a Pydantic-validated FastAPI endpoint in Docker.
+          </p>
+
+          <div class="grid grid-cols-4 gap-2 p-3 rounded-2xl bg-[#060b16] border border-slate-800 mb-5 text-center font-mono">
+            <div>
+              <div class="text-amber-400 font-bold text-sm">84%</div>
+              <div class="text-[10px] text-slate-400">Accuracy</div>
+            </div>
+            <div>
+              <div class="text-sky-300 font-bold text-sm">65%</div>
+              <div class="text-[10px] text-slate-400">Recall</div>
+            </div>
+            <div>
+              <div class="text-sky-300 font-bold text-sm">61%</div>
+              <div class="text-[10px] text-slate-400">Precision</div>
+            </div>
+            <div>
+              <div class="text-amber-400 font-bold text-sm">0.63</div>
+              <div class="text-[10px] text-slate-400">F1-Score</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex flex-wrap gap-1.5 mb-5">
+            <span class="pill-tag">MySQL</span>
+            <span class="pill-tag">XGBoost</span>
+            <span class="pill-tag">FastAPI</span>
+            <span class="pill-tag">Pydantic</span>
+            <span class="pill-tag">Docker</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-slate-800 font-mono text-xs">
+            <a href="https://churn-ml1.streamlit.app/" target="_blank" class="px-4 py-2 rounded-xl btn-gold inline-flex items-center gap-1.5">
+              Live App <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+            </a>
+            <a href="https://churn-e9ee.onrender.com/docs" target="_blank" class="px-4 py-2 rounded-xl btn-navy inline-flex items-center gap-1.5">
+              API /docs <i class="fa-solid fa-code text-[10px]"></i>
+            </a>
+            <a href="https://github.com/ansh-thakar/churn" target="_blank" class="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 hover:text-white transition inline-flex items-center gap-1.5">
+              GitHub <i class="fa-brands fa-github"></i>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- PROJECT 2: Financial Fraud Detection -->
+      <article class="tilt-card glass-3d rounded-3xl p-7 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-3 mb-4">
+            <span class="px-3 py-1 rounded-full bg-blue-500/15 border border-blue-400/30 text-sky-300 font-mono text-xs">
+              XGBoost + FastAPI + Docker
+            </span>
+            <a href="https://github.com/ansh-thakar/paysim-fraud-detection" target="_blank" aria-label="Fraud Detection GitHub" class="text-slate-400 hover:text-white transition">
+              <i class="fa-brands fa-github text-lg"></i>
+            </a>
+          </div>
+
+          <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-3">
+            Real-Time Financial Fraud Detection System
+          </h3>
+
+          <p class="text-slate-300 text-sm leading-relaxed mb-5">
+            Trained an XGBoost fraud classifier on 6.3M+ PaySim transaction logs using <code class="text-sky-300 font-mono text-xs">scale_pos_weight</code> (~402) and engineered balance-discrepancy features. Packaged the FastAPI inference service and interactive Streamlit risk interface into a Docker container deployed on Render.
+          </p>
+
+          <div class="grid grid-cols-3 gap-2 p-3 rounded-2xl bg-[#060b16] border border-slate-800 mb-5 text-center font-mono">
+            <div>
+              <div class="text-amber-400 font-bold text-sm">0.985</div>
+              <div class="text-[10px] text-slate-400">PR-AUC</div>
+            </div>
+            <div>
+              <div class="text-sky-300 font-bold text-sm">97.8%</div>
+              <div class="text-[10px] text-slate-400">Fraud Recall</div>
+            </div>
+            <div>
+              <div class="text-amber-400 font-bold text-sm">6.3M+</div>
+              <div class="text-[10px] text-slate-400">PaySim Logs</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex flex-wrap gap-1.5 mb-5">
+            <span class="pill-tag">Python</span>
+            <span class="pill-tag">XGBoost</span>
+            <span class="pill-tag">Scikit-Learn</span>
+            <span class="pill-tag">FastAPI</span>
+            <span class="pill-tag">Docker</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-slate-800 font-mono text-xs">
+            <a href="https://paysim-fraud-detection-dshy.onrender.com/" target="_blank" class="px-4 py-2 rounded-xl btn-gold inline-flex items-center gap-1.5">
+              Launch App <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+            </a>
+            <a href="https://github.com/ansh-thakar/paysim-fraud-detection" target="_blank" class="px-4 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 hover:text-white transition inline-flex items-center gap-1.5">
+              Source Code <i class="fa-brands fa-github"></i>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- PROJECT 3: DataPilot AI -->
+      <article class="tilt-card glass-3d rounded-3xl p-7 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-3 mb-4">
+            <span class="px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 font-mono text-xs">
+              Generative AI &bull; Auto-EDA
+            </span>
+            <a href="https://github.com/ansh-thakar/datapilot_ai" target="_blank" aria-label="DataPilot AI GitHub" class="text-slate-400 hover:text-white transition">
+              <i class="fa-brands fa-github text-lg"></i>
+            </a>
+          </div>
+
+          <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-3">
+            DataPilot AI &mdash; Modular Data Science Workstation
+          </h3>
+
+          <p class="text-slate-300 text-sm leading-relaxed mb-5">
+            Interactive dataset analysis workstation automating four-stage tabular preparation&mdash;exploratory data analysis, missing-value imputation, outlier capping, and ML model training&mdash;on uploaded CSV files, paired with a context-aware Google Gemini LLM assistant for plain-English statistical insights.
+          </p>
+        </div>
+
+        <div>
+          <div class="flex flex-wrap gap-1.5 mb-5">
+            <span class="pill-tag">Streamlit</span>
+            <span class="pill-tag">Google Gemini API</span>
+            <span class="pill-tag">Scikit-Learn</span>
+            <span class="pill-tag">Pandas</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-slate-800 font-mono text-xs">
+            <a href="https://datapilotai7.streamlit.app/" target="_blank" class="px-4 py-2 rounded-xl btn-gold inline-flex items-center gap-1.5">
+              Launch App <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+            </a>
+            <a href="https://github.com/ansh-thakar/datapilot_ai" target="_blank" class="px-4 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 hover:text-white transition inline-flex items-center gap-1.5">
+              Source Code <i class="fa-brands fa-github"></i>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- PROJECT 4: Retail Sales BI Dashboard (Direct PDF) -->
+      <article class="tilt-card glass-3d rounded-3xl p-7 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-3 mb-4">
+            <span class="px-3 py-1 rounded-full bg-blue-500/15 border border-blue-400/30 text-sky-300 font-mono text-xs">
+              Power BI + SQL + DAX
+            </span>
+            <span class="font-mono text-xs text-amber-300">5-Page PDF</span>
+          </div>
+
+          <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-3">
+            Retail Sales Performance &amp; Profitability Dashboard
+          </h3>
+
+          <p class="text-slate-300 text-sm leading-relaxed mb-5">
+            Built a 5-page interactive Power BI report evaluating <span class="text-amber-300 font-semibold">$4.15M in retail sales data</span> using SQL Common Table Expressions (CTEs), Window Functions, star-schema modeling, and DAX measures to quantify regional margins and discount profitability.
+          </p>
+
+          <div class="grid grid-cols-3 gap-2 p-3 rounded-2xl bg-[#060b16] border border-slate-800 mb-5 text-center font-mono">
+            <div>
+              <div class="text-amber-400 font-bold text-sm">$4.15M</div>
+              <div class="text-[10px] text-slate-400">Sales Analyzed</div>
+            </div>
+            <div>
+              <div class="text-sky-300 font-bold text-sm">5 Pages</div>
+              <div class="text-[10px] text-slate-400">Executive Views</div>
+            </div>
+            <div>
+              <div class="text-amber-400 font-bold text-sm">SQL + DAX</div>
+              <div class="text-[10px] text-slate-400">Star Schema</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex flex-wrap gap-1.5 mb-5">
+            <span class="pill-tag">Power BI</span>
+            <span class="pill-tag">SQL</span>
+            <span class="pill-tag">DAX</span>
+            <span class="pill-tag">Star Schema</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-slate-800 font-mono text-xs">
+            <a href="Retail_Sales_Dashboard.pdf" target="_blank" class="px-4 py-2 rounded-xl btn-gold inline-flex items-center gap-1.5">
+              <i class="fa-solid fa-file-pdf"></i> Open Dashboard PDF
+            </a>
+            <button onclick="openPdfModal()" class="px-4 py-2 rounded-xl btn-navy inline-flex items-center gap-1.5 cursor-pointer">
+              <i class="fa-solid fa-expand"></i> Quick Preview
+            </button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- 04. EXPERIENCE & ALL CERTIFICATES (SINGLE GOOGLE DRIVE FOLDER LINK) -->
+  <section id="credentials" class="py-20 max-w-6xl mx-auto px-5 sm:px-8 relative z-10 reveal">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-amber-400 mb-2">// 04. Experience &amp; Credentials</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">Simulations &amp; Certifications</h2>
+      </div>
+
+      <a
+        href="https://drive.google.com/drive/folders/1pDX6iwf-iTXiX4gfzy68L4vfpA4YHo8L?usp=sharing"
+        target="_blank"
+        class="px-5 py-3 rounded-xl btn-gold font-mono text-xs inline-flex items-center justify-center gap-2 self-start sm:self-auto"
+      >
+        <i class="fa-brands fa-google-drive"></i>
+        View All Certificates (Drive)
+        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+      </a>
+    </div>
+
+    <!-- Virtual Job Simulations -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+      <div class="tilt-card glass-3d rounded-3xl p-6 flex items-start gap-4">
+        <div class="w-11 h-11 rounded-2xl bg-blue-500/15 border border-blue-400/30 flex items-center justify-center text-sky-400 text-lg shrink-0">
+          <i class="fa-solid fa-briefcase"></i>
+        </div>
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-wider text-amber-400">Forage Job Simulation</span>
+          <h3 class="font-display text-lg font-bold text-white mt-0.5">Deloitte Australia Data Analytics</h3>
+          <p class="text-slate-400 text-sm mt-1.5 leading-relaxed">
+            Executed exploratory data profiling, forensic anomaly classification, and executive reporting across multi-sheet corporate datasets.
+          </p>
+        </div>
+      </div>
+
+      <div class="tilt-card glass-3d rounded-3xl p-6 flex items-start gap-4">
+        <div class="w-11 h-11 rounded-2xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-400 text-lg shrink-0">
+          <i class="fa-solid fa-chart-column"></i>
+        </div>
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-wider text-sky-400">Forage Virtual Experience</span>
+          <h3 class="font-display text-lg font-bold text-white mt-0.5">Tata Data Visualization: Empowering Business</h3>
+          <p class="text-slate-400 text-sm mt-1.5 leading-relaxed">
+            Designed executive KPI visuals and framed leadership decision questions around revenue, regional demand, and operational trends.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Verified Badges Row -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+      <div class="tilt-card glass-3d rounded-2xl p-4 flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-database"></i>
+        </div>
+        <div>
+          <h4 class="font-bold text-white text-sm">LeetCode SQL 50</h4>
+          <p class="font-mono text-[11px] text-slate-400">50+ SQL Queries</p>
+        </div>
+      </div>
+
+      <div class="tilt-card glass-3d rounded-2xl p-4 flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-blue-500/15 text-sky-400 flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-terminal"></i>
+        </div>
+        <div>
+          <h4 class="font-bold text-white text-sm">Prompt Engineering</h4>
+          <p class="font-mono text-[11px] text-slate-400">Microsoft GenAI</p>
+        </div>
+      </div>
+
+      <div class="tilt-card glass-3d rounded-2xl p-4 flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0">
+          <i class="fa-brands fa-kaggle"></i>
+        </div>
+        <div>
+          <h4 class="font-bold text-white text-sm">Kaggle Python</h4>
+          <p class="font-mono text-[11px] text-slate-400">Verified Badge</p>
+        </div>
+      </div>
+
+      <div class="tilt-card glass-3d rounded-2xl p-4 flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-blue-500/15 text-sky-400 flex items-center justify-center shrink-0">
+          <i class="fa-brands fa-kaggle"></i>
+        </div>
+        <div>
+          <h4 class="font-bold text-white text-sm">Intermediate ML</h4>
+          <p class="font-mono text-[11px] text-slate-400">Kaggle Verified</p>
+        </div>
+      </div>
+
+      <div class="tilt-card glass-3d rounded-2xl p-4 flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-rocket"></i>
+        </div>
+        <div>
+          <h4 class="font-bold text-white text-sm">Model Deployment</h4>
+          <p class="font-mono text-[11px] text-slate-400">Streamlit &amp; GitHub</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05. CONTACT -->
+  <section id="contact" class="py-20 max-w-4xl mx-auto px-5 sm:px-8 relative z-10 text-center reveal">
+    <div class="tilt-card glass-3d rounded-[2rem] p-8 sm:p-12 border-amber-400/20">
+      <p class="font-mono text-xs uppercase tracking-[0.2em] text-amber-400 mb-2">// 05. Connect</p>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight mb-4">
+        Let's Work Together
+      </h2>
+      <p class="text-slate-300 max-w-lg mx-auto text-sm sm:text-base mb-8 leading-relaxed">
+        Available for part-time or remote internships in Machine Learning, Data Analytics, and Python Backend Engineering.
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 font-mono text-xs sm:text-sm">
+        <a href="mailto:anshthakar791@gmail.com" class="px-5 py-3 rounded-xl btn-gold inline-flex items-center gap-2">
+          <i class="fa-solid fa-envelope"></i> anshthakar791@gmail.com
+        </a>
+        <a href="https://www.linkedin.com/in/ansh-thakar/" target="_blank" class="px-5 py-3 rounded-xl btn-navy inline-flex items-center gap-2">
+          <i class="fa-brands fa-linkedin text-sky-400"></i> LinkedIn
+        </a>
+        <a href="https://github.com/ansh-thakar" target="_blank" class="px-5 py-3 rounded-xl btn-navy inline-flex items-center gap-2">
+          <i class="fa-brands fa-github text-amber-400"></i> GitHub
+        </a>
+        <button onclick="openVideoModal()" class="px-5 py-3 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 hover:border-amber-400/50 transition inline-flex items-center gap-2 cursor-pointer">
+          <i class="fa-solid fa-circle-play text-amber-400"></i> Intro Video
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-800/80 py-8 text-center font-mono text-xs text-slate-500 relative z-10">
+    &copy; 2026 Ansh Vijay Thakar &bull; Mumbai, India &bull;
+    <a href="https://ansh-thakar.github.io/portfolio/" class="text-amber-400 hover:underline">ansh-thakar.github.io/portfolio</a>
+  </footer>
+
+  <!-- MODAL 1: YOUTUBE INTRODUCTION VIDEO PLAYER (https://youtu.be/ro7z99hpdIY) -->
+  <div id="video-modal" onclick="if(event.target === this) closeVideoModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#05070d]/90 backdrop-blur-xl p-4">
+    <div class="relative w-full max-w-3xl rounded-3xl bg-[#0a1224] border border-amber-400/35 p-5 sm:p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-display font-bold text-white text-lg">Ansh Vijay Thakar &mdash; Video Introduction</h3>
+        <button onclick="closeVideoModal()" aria-label="Close Video Modal" class="w-9 h-9 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 hover:text-white flex items-center justify-center cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="rounded-2xl overflow-hidden bg-black border border-slate-800 aspect-video w-full">
+        <iframe
+          id="intro-youtube-iframe"
+          class="w-full h-full border-0"
+          src=""
+          title="Ansh Vijay Thakar — Video Introduction"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        ></iframe>
+      </div>
+
+      <div class="mt-4 flex items-center justify-between font-mono text-xs text-slate-400">
+        <span><i class="fa-brands fa-youtube text-amber-400 mr-1.5"></i>Portfolio Introduction</span>
+        <a href="https://youtu.be/ro7z99hpdIY" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:underline inline-flex items-center gap-1.5">
+          Watch on YouTube <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: RETAIL SALES DASHBOARD PDF QUICK PREVIEW -->
+  <div id="pdf-modal" onclick="if(event.target === this) closePdfModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#05070d]/90 backdrop-blur-xl p-4">
+    <div class="relative w-full max-w-5xl rounded-3xl bg-[#0a1224] border border-blue-400/35 p-5 sm:p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-display font-bold text-white text-lg">Retail Sales Performance &amp; Profitability Dashboard (PDF)</h3>
+        <div class="flex items-center gap-2">
+          <a href="Retail_Sales_Dashboard.pdf" target="_blank" class="px-3.5 py-1.5 rounded-xl btn-gold font-mono text-xs">
+            Open Full PDF
+          </a>
+          <button onclick="closePdfModal()" aria-label="Close PDF Preview" class="w-9 h-9 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 hover:text-white flex items-center justify-center cursor-pointer">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="rounded-2xl overflow-hidden bg-[#05070d] border border-slate-800 h-[72vh]">
+        <iframe src="Retail_Sales_Dashboard.pdf" title="Retail Sales Power BI Dashboard PDF" class="w-full h-full border-0"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <div id="hud" aria-live="polite"></div>
+<div id="boot" role="status"><b>0%</b><span>Starting the observatory</span></div>
+  <div id="progress"></div><div id="cursor"></div><div id="tip"></div>
+  <script src="js/vendor/three.min.js"></script>
+  <script src="js/vendor/gsap.min.js"></script>
+  <script src="js/vendor/ScrollTrigger.min.js"></script>
+  <script src="js/vendor/CopyShader.js"></script>
+  <script src="js/vendor/LuminosityHighPassShader.js"></script>
+  <script src="js/vendor/EffectComposer.js"></script>
+  <script src="js/vendor/RenderPass.js"></script>
+  <script src="js/vendor/ShaderPass.js"></script>
+  <script src="js/vendor/UnrealBloomPass.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/objects.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/plus.js"></script>
+  </body>
+</html>
